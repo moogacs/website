@@ -1,12 +1,19 @@
 {
-  "generatedAt": "2026-11-16T15:35:10.924516+00:00",
+  "generatedAt": "2026-11-23T17:57:18.735968+00:00",
   "currentlyReading": [
     {
-      "title": "It's Not Luck",
-      "author": "Eliyahu M. Goldratt",
-      "link": "https://www.goodreads.com/book/show/1032532",
-      "thumbnail": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347485587l/1032532._SY75_.jpg",
-      "book_id": "1032532"
+      "title": "Blue Ocean Strategy, Expanded Edition: How to Create Uncontested Market Space and Make the Competition Irrelevant",
+      "author": "W. Chan Kim",
+      "link": "https://www.goodreads.com/book/show/21413976",
+      "thumbnail": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1400936721l/21413976._SY75_.jpg",
+      "book_id": "21413976"
+    },
+    {
+      "title": "The 7 Habits of Highly Effective People: Powerful Lessons in Personal Change",
+      "author": "Stephen R. Covey",
+      "link": "https://www.goodreads.com/book/show/36072",
+      "thumbnail": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1421842784l/36072._SY75_.jpg",
+      "book_id": "36072"
     },
     {
       "title": "The Mom Test: How to talk to customers & learn if your business is a good idea when everyone is lying to you",
@@ -143,6 +150,13 @@
     }
   ],
   "read": [
+    {
+      "title": "It's Not Luck",
+      "author": "Eliyahu M. Goldratt",
+      "link": "https://www.goodreads.com/book/show/1032532",
+      "thumbnail": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347485587l/1032532._SY75_.jpg",
+      "book_id": "1032532"
+    },
     {
       "title": "The Goal: A Process of Ongoing Improvement",
       "author": "Eliyahu M. Goldratt",
