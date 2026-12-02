@@ -728,3 +728,147 @@ body .timline li .year:hover {
 .hand {
   font-family: 'Indie Flower', cursive;
 }
+
+/* ---------- Terminal: tmux split with agent panes (animated by js/terminal.js) ---------- */
+body .term {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+body .term.split {
+  height: 490px;
+  transition: height .8s cubic-bezier(.2, .8, .2, 1);
+}
+/* once grown, drop the transition so the yellow button's slideUp/slideDown stays smooth */
+body .term.settled { transition: none; }
+
+.term__guest { flex: 0 0 auto; padding-bottom: .25rem; }
+.term__guest p { line-height: 1.5; }
+.term .blink { vertical-align: -4px; }
+
+/* the hidden copy reserves the intro's final height so the panes don't jump while it types */
+.term__intro { display: grid; }
+.term__intro[hidden] { display: none; }
+.term__intro > span { grid-area: 1 / 1; }
+.term__reserve { visibility: hidden; }
+
+.term__agents {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #23908f;
+  border-top: 1px solid #23908f;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.term.split .term__agents { opacity: 1; }
+
+.term__agent {
+  background: #040707;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: box-shadow .3s;
+}
+.term.split .term__agent { animation: term-pane-in .55s cubic-bezier(.2, .8, .2, 1) forwards; }
+.term.split .term__agent:nth-child(1) { animation-delay: .35s; }
+.term.split .term__agent:nth-child(2) { animation-delay: .55s; }
+.term.split .term__agent:nth-child(3) { animation-delay: .75s; }
+@keyframes term-pane-in { to { opacity: 1; transform: none; } }
+
+.term__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  font: 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #8fa3a3;
+  border-bottom: 1px solid #142424;
+  white-space: nowrap;
+}
+.term__head b { color: #e8f4f4; font-weight: 600; }
+.term__path { overflow: hidden; text-overflow: ellipsis; }
+.term__status { margin-left: auto; }
+
+.term__dot { width: 7px; height: 7px; border-radius: 50%; background: #555; flex: none; }
+.term__agent[data-status=working] .term__dot { background: #23b44f; animation: term-pulse 1.4s infinite; }
+.term__agent[data-status=ask] { box-shadow: inset 0 0 0 1px #f7cb61; }
+.term__agent[data-status=ask] .term__dot { background: #f7cb61; animation: blink .5s infinite alternate; }
+.term__agent[data-status=ask] .term__status { color: #f7cb61; }
+.term__agent[data-status=review] .term__dot { background: #4f9bff; }
+.term__agent[data-status=review] .term__status { color: #7fb2ff; }
+.term__agent[data-status=done] .term__status { color: #666; }
+@keyframes term-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(35, 180, 79, .6); }
+  50% { box-shadow: 0 0 0 4px rgba(35, 180, 79, 0); }
+}
+
+.term__body {
+  flex: 1;
+  padding: 8px 10px;
+  overflow: hidden;
+  font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #d6e2e2;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.term__ln--task { color: #1fc8c7; }
+.term__ln--cmd { color: #fff; }
+.term__ln--ok { color: #3ccf6a; }
+.term__ln--err { color: #ff6b61; }
+.term__ln--ask, .term__ln--warn { color: #f7cb61; }
+.term__ln--accent { color: #7fb2ff; }
+.term__ln--dim { color: #7a8c8c; }
+.term__pcur {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: #d6e2e2;
+  animation: blink 1s infinite;
+}
+
+/* tmux status bar */
+.term__bar {
+  flex: 0 0 auto;
+  display: none;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 4px 10px;
+  background: #1fc8c7;
+  color: #012b2b;
+  font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.term.split .term__bar { display: flex; animation: term-bar-in .4s .3s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes term-bar-in { from { opacity: 0; transform: translateY(100%); } }
+.term__session { font-weight: 700; }
+.term__win { opacity: .75; transition: opacity .2s; }
+.term__win.is-active { opacity: 1; font-weight: 700; }
+.term__win.is-active::after { content: '*'; }
+.term__bar-right { margin-left: auto; display: flex; gap: 14px; }
+.term__needs { background: #012b2b; color: #f7cb61; padding: 0 6px; border-radius: 2px; }
+.term__needs:empty { display: none; }
+
+@media (max-width: 767px) {
+  body .term.split { height: auto; }
+  .term__agents { grid-template-columns: 1fr; }
+  .term__agent { min-height: 150px; }
+  .term__win:not(.is-active) { display: none; }
+}
+@media (max-width: 576px) {
+  .term__session, .term__clock { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .term.split { transition: none; }
+  .term .blink, .term__pcur, .term__dot { animation: none !important; }
+  .term__agents { transition: none; }
+  .term.split .term__agent, .term.split .term__bar { animation: none; opacity: 1; transform: none; }
+}

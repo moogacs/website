@@ -103,10 +103,43 @@
                         <li class="fullscreen"></li>                        
                         <li><p class="hand"><- you can play with</p></li>
                     </ul>                    
-                    <div class="intro-text">                        
-                        <p>Last login: <span id="now"></span></p>
-                        <p>mooga-website:~ guest$ <span class="intro" id="intro"></span><span class="blink"></span></p>                         
-                        <div class="welcome"></div>               
+                    <p class="sr-only">Hi there, as you can see i'm a Software engineer. welcome to my website. I spend even more time in terminals now that agents live there too. You can catch me on stack overflow, github or send me an email.</p>
+                    <!-- Animated by js/terminal.js: attach to tmux, agents start working, then the intro types alongside them. -->
+                    <div class="intro-text term" aria-hidden="true">
+                        <div class="term__guest">
+                            <p>Last login: <span id="now"></span></p>
+                            <p class="term__cmd">mooga-website:~ guest$ <span data-cmd></span></p>
+                            <p class="term__intro" data-intro-line hidden>
+                                <span class="term__reserve">mooga-website:~ guest$ <span data-intro-reserve></span>&nbsp;&nbsp;</span>
+                                <span class="term__live">mooga-website:~ guest$ <span data-intro></span></span>
+                            </p>
+                        </div>
+                        <div class="term__agents">
+                            <section class="term__agent" data-agent="go" data-status="idle">
+                                <header class="term__head"><span class="term__dot"></span><b>go-agent</b><span class="term__path">~/src/raft</span><span class="term__status">idle</span></header>
+                                <div class="term__body"></div>
+                            </section>
+                            <section class="term__agent" data-agent="infra" data-status="idle">
+                                <header class="term__head"><span class="term__dot"></span><b>infra-agent</b><span class="term__path">~/ops</span><span class="term__status">idle</span></header>
+                                <div class="term__body"></div>
+                            </section>
+                            <section class="term__agent" data-agent="docs" data-status="idle">
+                                <header class="term__head"><span class="term__dot"></span><b>docs-agent</b><span class="term__path">~/website</span><span class="term__status">idle</span></header>
+                                <div class="term__body"></div>
+                            </section>
+                        </div>
+                        <footer class="term__bar">
+                            <span class="term__session">[agents]</span>
+                            <span class="term__win" data-win="guest">0:guest</span>
+                            <span class="term__win" data-win="go">1:go-agent</span>
+                            <span class="term__win" data-win="infra">2:infra-agent</span>
+                            <span class="term__win" data-win="docs">3:docs-agent</span>
+                            <span class="term__bar-right">
+                                <span class="term__needs" data-needs></span>
+                                <span>billbot $<span data-cost>3.42</span> today</span>
+                                <span class="term__clock" data-clock></span>
+                            </span>
+                        </footer>
                     </div>
                     <section class="talks-panel" aria-labelledby="rabbitholes-heading">
                         <header class="talks-panel__header">
@@ -255,6 +288,7 @@
   integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
   crossorigin="anonymous"></script>
   <script src="js/books.js"></script>
-  <script src="js/style.js"></script>  
+  <script src="js/style.js"></script>
+  <script src="js/terminal.js"></script>
     </body>
     </html>
