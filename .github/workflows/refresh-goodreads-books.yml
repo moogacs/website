@@ -1,12 +1,12 @@
 # Regenerate js/books-data.json from the Goodreads shelf widget (no browser CORS).
-# Runs weekly; commit only when the snapshot changes.
+# Runs monthly (~30 days); commit only when the snapshot changes.
 
 name: Refresh Goodreads books
 
 on:
   schedule:
-    # Mondays 06:15 UTC (~weekly); edit cron if you prefer another day/time.
-    - cron: "15 6 * * 1"
+    # 1st of every month, 06:15 UTC (~30 days).
+    - cron: "15 6 1 * *"
   workflow_dispatch:
 
 permissions:
